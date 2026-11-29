@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "kind": "library",
+  "tagline": "From Markdown to print-ready DOCX, EPUB and PDF in one call.",
+  "summary": "MindAttic.Export is the one place a MindAttic app turns data into a file people use: books and academic documents rendered to DOCX, EPUB, PDF, TXT and Markdown, reports in every format, and atomic, safely named writes for everything else.",
+  "pitchTitle": "Every user-facing file, made one way",
+  "pitch": [
+    "Write a book or a paper in Markdown, and MindAttic.Export renders it as a print-ready manuscript in five formats at once. The book path is a full house style, a 6 by 9 inch KDP trim set in Garamond; the document path is US Letter with a page-numbered contents page, headings, tables, lists, block quotes, LaTeX math and hanging-indent references.",
+    "Figures are first-class. A Markdown image on its own line becomes a figure that DOCX and PDF embed at its declared natural size, scaled down to fit and never up. SVG stays vector in both formats, with a PNG fallback inside DOCX for readers that cannot draw SVG. Sources resolve through a pluggable resolver, so images can live in files, `data:` URIs or an application's own media store.",
+    "For everything that is not a manuscript, recordings, JSON and CSV exports, HTML, zip bundles, `ArtifactWriter` gives every app the same guarantees: sanitized names, atomic writes, UTF-8 without a BOM by default, and an explicit choice for an existing file: archive, uniquify, overwrite or fail. Nothing is ever silently deleted.",
+    "It is trusted where it matters: the book renderer was migrated verbatim from Prose and checked byte for byte against an entire published book corpus, and legacy-equivalence tests render hundreds of generated manuscripts through both the frozen original and the library to keep it that way."
+  ],
+  "audience": [
+    { "title": "Authors and self-publishers", "text": "Turn a Markdown manuscript into KDP-ready DOCX, EPUB and PDF with a consistent house style." },
+    { "title": "Academics and report writers", "text": "Render papers and reports with contents pages, tables, LaTeX math, figures and APA-style references." },
+    { "title": ".NET developers", "text": "Give every file your app produces safe names, atomic writes and an archive-never-delete policy with one call." }
+  ],
+  "features": [
+    { "title": "Five formats from one manuscript", "text": "`DocxRenderer`, `EpubRenderer`, `PdfRenderer`, `TextRenderer` and `MarkdownRenderer` render the same model; `ExportBundleAsync` writes a versioned bundle like `<Name> V<N>.{docx,pdf,txt,md}`." },
+    { "title": "A real book style", "text": "6 by 9 inch KDP trim, Garamond, chapters, tenets, markers and glossaries: the Prose house style, byte-identical to its original output." },
+    { "title": "A real document style", "text": "US Letter, page-numbered contents, headings, tables, lists, block quotes, LaTeX math and hanging-indent references for reports and academic work." },
+    { "title": "Figures done properly", "text": "Images are embedded at their natural size from SVG units, viewBox or stored dpi; SVG stays vector in PDF and DOCX; unresolved figures print a visible placeholder instead of vanishing." },
+    { "title": "Pluggable image sources", "text": "The default resolver reads paths, `file:` and `data:` URIs and never downloads from the web. Chain your own in front, for example to pull `media:{uid}` images from MindAttic.Storage." },
+    { "title": "Markdown in, structure out", "text": "`MarkdownManuscriptReader` reads chapters, document blocks and math from one or many files, and has a report mode for single documents." },
+    { "title": "Reports in every format", "text": "`ReportExporter` exports one Markdown report as `.md` plus `.txt`, `.docx`, `.pdf` and `.epub` renders." },
+    { "title": "Safe artifact writes", "text": "`ArtifactWriter` sanitizes names, writes atomically and applies an explicit policy for an existing file: archive, uniquify, overwrite or fail." },
+    { "title": "A CLI for config-driven exports", "text": "`mindattic-export --config export.json` names the title page, sources, output folder, formats and page profile; `firstHeadingIsTitle` turns a single paper into one continuous document." }
+  ],
+  "stepsTitle": "Markdown to manuscript",
+  "steps": [
+    { "title": "Write in Markdown", "text": "Chapters, tables, math and figures in plain `.md` files." },
+    { "title": "Describe the export", "text": "In code with `BundleRequest`, or in an `export.json` with the title page, sources, formats and page profile." },
+    { "title": "Render", "text": "Run `mindattic-export` or call `ExportBundleAsync`; each format comes from the same manuscript model." },
+    { "title": "Ship it", "text": "A versioned bundle lands in the output folder; earlier versions are archived, never deleted." }
+  ],
+  "quickstart": {
+    "title": "Export from the command line",
+    "text": "Formats and an output folder can override what `export.json` says.",
+    "lang": "shell",
+    "code": "mindattic-export --config export.json --formats docx,epub,pdf,txt,md --out ./out"
+  },
+  "stack": ["C#", ".NET 9", ".NET 10", "OpenXML", "QuestPDF", "Markdig"],
+  "ecosystem": {
+    "text": [
+      "MindAttic.Export is shared by much of the family. Prose uses it for book export, previews and book reports; the Synthetic Exchange Theory dissertation is built with its CLI; and KdpPublish, Automata, JobHunt, Tutor, IdeaCms, IdiotProof, MediaButler and OpenCredentials write their recordings, data exports and bundles through `ArtifactWriter`.",
+      "Package versions are pinned to Prose's, so a consumer resolves exactly one version of OpenXML, QuestPDF and Markdig."
+    ],
+    "related": [
+      { "name": "Prose", "text": "The writing studio whose book style it carries" },
+      { "name": "Dissertation.SyntheticExchangeTheory", "text": "Exported with the CLI" },
+      { "name": "KdpPublish", "text": "Consumes the library" },
+      { "name": "MindAttic.Storage", "text": "Can serve figure images to the resolver" }
+    ]
+  },
+  "status": {
+    "stage": "Active",
+    "headline": "6.0 in use; 7.0 makes figure layout complete",
+    "text": "Version 6.0.0 is published and consumed, with figures, SVG in PDF and DOCX and the pluggable resolver all shipped. The 7.0 release keeps APA captions on the same page as their figures, removes a blank leaf in books that end with a tenet and a glossary, and is proven on the dissertation.",
+    "milestone": "MindAttic.Export 7.0: figure-complete documents."
+  },
+  "callToAction": "Publish from plain text"
+}
