@@ -31,7 +31,8 @@ academic documents to docx/epub/pdf/txt/md, reports, and atomic artifact writes 
 | 800 | M.EXPT-T52 7.0 release | 7.0.0 packed and proven on the dissertation | M.EXPT-T53 Package 7.0.0 (890: M.EXPT-T54), M.EXPT-T55 Dissertation verification (880: M.EXPT-T56) |
 
 ## 5. Out of scope (not before this milestone)
-- Nested Markdown lists rendered as real nested lists — the fold from M.EXPT-T11 keeps the content.
+Permanent exclusions are listed in `docs/SPEC.md` §2.2 (Never in the product); the whole product, built and planned, is in `docs/SPEC.md`.
+- Nested Markdown lists rendered as real nested lists — planned as MS-160 (M.EXPT-T71), after this milestone.
 - Logging the CLI to MindAttic.Log — portfolio-wide adoption, not this library's finish line.
 - Moving the eight apps on 3.0.0 (artifact writes only) forward — their own repos' work.
 - Open-ended bughunts, generic cleanups and repo-sweep test runs.
@@ -46,3 +47,4 @@ academic documents to docx/epub/pdf/txt/md, reports, and atomic artifact writes 
   quorum reached, consensus 1.0, no dissent.
 - Triage: 15 open → done 6 (T32, T39–T42, T6), duplicate 1 (T47 → T34), wont-do 5 (T4, T5, T7, T14, T44),
   kept 2 (T34, T25), new tasks 2 (T54, T56). M.EXPT-T48 is the triage job itself.
+- 2026-11-30 — MAT-T360 consolidation: 12 open → done 0, superseded 0, wont-do 0, kept 12; spec: built 12, active 4, next milestones 2 stories (MS-160, Export 8.0: nested lists).

@@ -68,12 +68,31 @@ _Nothing recorded yet._
 | M.EXPT-T45 | 2026-11-24 | chore | closed | MindAttic.Export docs and comments that name MindAttic.Media say MindAttic.Storage | children done |
 | M.EXPT-T46 | 2026-11-24 | chore | closed | MindAttic.Export/ExportOptions.cs (~56), MindAttic.Export/Images/ExportImages.cs (~45) and README.md (~56) say MindAttic.Storage instead of MindAttic.Media | 1f4e2c5 |
 | M.EXPT-T47 | 2026-11-26 | fix | wont-do | PDF export separates a figure's APA caption (Figure N + title paragraphs) from its image: in Dissertation.SyntheticExchangeTheory SET V32 the caption sits alone at the foot of the page and the figure starts the next page for Figures 1, 6, 8, 11, 12, 13, 15, 16, 21, 22 (e.g. PDF p.45/46); the caption paragraphs directly above a figure-only paragraph should keep with next | duplicate of M.EXPT-T34 |
-| M.EXPT-T48 | 2026-11-27 | chore | open | Portfolio reset (MAT-T324): release charter (docs/RELEASE.md, one milestone), bible, and triage of every open ticket into epic>feature>task for: MindAttic.Export, MindAttic.Log, MindAttic.Helpers, MindAttic.Storage, MindAttic.Telemetry, MindAttic.Browser, MindAttic.Web | — |
+| M.EXPT-T48 | 2026-11-27 | chore | closed | Portfolio reset (MAT-T324): release charter (docs/RELEASE.md, one milestone), bible, and triage of every open ticket into epic>feature>task for: MindAttic.Export, MindAttic.Log, MindAttic.Helpers, MindAttic.Storage, MindAttic.Telemetry, MindAttic.Browser, MindAttic.Web | 76e5e95 (Export), 012a83f (Log), 915f3ff (Helpers), 6c37ea8 (Storage), 1f47904 (Telemetry), 4130c96 (Browser), 44d279b (Web) |
 | M.EXPT-T49 | 2026-11-27 | feature | open | Figures and their captions lay out as one unit, and the known book blank-leaf defect is fixed (portfolio reset milestone, M.EXPT-T48) | — |
 | M.EXPT-T50 | 2026-11-27 | feature | open | The bold Figure N label and italic title stay on the same page as the image they caption, in PDF and DOCX | — |
 | M.EXPT-T51 | 2026-11-27 | feature | open | A Prose book ending on a tenet page with a glossary prints no blank leaf before the Glossary | — |
 | M.EXPT-T52 | 2026-11-27 | feature | open | Ship the figure-complete renderer as MindAttic.Export 7.0.0 and prove it on the dissertation (portfolio reset, M.EXPT-T48) | — |
 | M.EXPT-T53 | 2026-11-27 | feature | open | MindAttic.Export 7.0.0 packed to C:\LocalNuGet with the README describing the changes | — |
-| M.EXPT-T54 | 2026-11-27 | chore | open | Bump MindAttic.Export (and the CLI) to 7.0.0 after M.EXPT-T34 and M.EXPT-T25 land, pack to C:\LocalNuGet, and note the caption keep-with-figure and glossary blank-leaf changes in README.md | — |
+| M.EXPT-T54 | 2026-11-27 | chore | open | Bump MindAttic.Export (and the CLI) to 7.0.0 after M.EXPT-T34 and M.EXPT-T25 land, pack to C:\LocalNuGet, and note the caption keep-with-figure and glossary blank-leaf changes in docs/overview.md | — |
 | M.EXPT-T55 | 2026-11-27 | feature | open | The SET dissertation re-exported with 7.0.0 keeps every figure with its caption | — |
 | M.EXPT-T56 | 2026-11-27 | chore | open | Re-export Dissertation.SyntheticExchangeTheory (export.json) with MindAttic.Export 7.0.0 and confirm in the PDF and DOCX that Figures 1, 6, 8, 11, 12, 13, 15, 16, 21 and 22 keep their Figure N label and title on the same page as the image (the pages M.EXPT-T47 cited); file a fix ticket for any that still split | — |
+| M.EXPT-T57 | 2026-11-27 | feature | wont-do | MS-42 check #2 (exists) fails: MindAttic.Export.7.0.0.nupkg in C:\LocalNuGet | portfolio reset: covered by the milestone's own tasks; the check passes when they are done (steward does not re-propose a declined check ticket) |
+| M.EXPT-T58 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | 09c2ffc |
+| M.EXPT-T59 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
+| M.EXPT-T60 | 2026-11-30 | feature | closed | Built: Export library and CLI | built: see docs/SPEC.md |
+| M.EXPT-T61 | 2026-11-30 | feature | closed | Prose books and academic documents | built |
+| M.EXPT-T62 | 2026-11-30 | feature | closed | As the author, Prose books render to docx/epub/pdf/txt/md byte-identical to the pre-migration renderer (6x9 KDP, Garamond) | built: MindAttic.Export.Tests/Legacy* |
+| M.EXPT-T63 | 2026-11-30 | feature | closed | As a writer, documents render on US Letter with contents, headings, tables, lists, quotes, references and LaTeX math | built: ExportOptions.Document, LatexMath |
+| M.EXPT-T64 | 2026-11-30 | feature | closed | Versioned bundles and safe artifact writes | built |
+| M.EXPT-T65 | 2026-11-30 | feature | closed | As an app, ExportBundleAsync writes <Name> V<N>.{formats} and archives the previous version | built: ManuscriptExporter.ExportBundleAsync |
+| M.EXPT-T66 | 2026-11-30 | feature | closed | As an app, ArtifactWriter sanitises names, writes atomically in UTF-8 without BOM and makes me choose the existing-file policy | built: ArtifactWriter.cs |
+| M.EXPT-T67 | 2026-11-30 | feature | closed | As an app, ReportExporter renders a report to the document formats | built: ReportExporter.cs |
+| M.EXPT-T68 | 2026-11-30 | feature | closed | mindattic-export and the 6.0 package | built |
+| M.EXPT-T69 | 2026-11-30 | feature | closed | As a writer, mindattic-export --config export.json runs the same DI graph as the library; it deploys to R:\MindAttic\Apps\MindAttic.Export | built: MindAttic.Export.Cli, 5230c62 |
+| M.EXPT-T70 | 2026-11-30 | feature | closed | As Prose or KdpPublish, I reference MindAttic.Export 6.0.0 from C:\LocalNuGet | built: C:\LocalNuGet\MindAttic.Export.6.0.0.nupkg |
+| M.EXPT-T71 | 2026-11-30 | feature | open | MindAttic.Export 8.0: Markdown nested lists render as real nested lists in every format, finishing the document path | — |
+| M.EXPT-T72 | 2026-11-30 | feature | open | The list model and every renderer carry nesting | — |
+| M.EXPT-T73 | 2026-11-30 | feature | open | As a writer, a Markdown list with sub-items renders indented and numbered/bulleted per level in DOCX, PDF, EPUB, TXT and MD; the book path stays byte-identical (legacy oracle unchanged) for books without nested lists | — |
+| M.EXPT-T74 | 2026-11-30 | feature | open | Pack 8.0.0, docs current, owner sign-off | — |
+| M.EXPT-T75 | 2026-11-30 | feature | open | As Prose and the dissertations, MindAttic.Export 8.0.0 is on C:\LocalNuGet, docs/overview.md describes nested lists, and the owner signs off on a re-exported document | — |

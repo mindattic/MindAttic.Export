@@ -8,6 +8,10 @@ The one place a MindAttic application turns data into a user-facing file.
 
 Everything follows the MindAttic house rules: archive, never delete; whole-number versions; the CLI and the library register the same DI graph.
 
+## Scope
+
+The complete product, built and planned, is specified in [docs/SPEC.md](SPEC.md); the current finish line is [docs/RELEASE.md](RELEASE.md). MS-42 ships figure-complete documents as 7.0.0; MS-160 then renders nested lists as real nested lists and finishes the product as 8.0.0.
+
 ## Consumers
 
 | Consumer | Uses |
