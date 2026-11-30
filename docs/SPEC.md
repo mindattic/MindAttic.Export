@@ -10,6 +10,8 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+In `docs/ECOSYSTEM.md` MindAttic.Export owns the **documents** concern: every user-facing file (books, manuscripts, reports) is written through it.
+
 MindAttic.Export is the one place a MindAttic app turns data into a user-facing file: Prose books and academic
 documents to `.docx`, `.epub`, `.pdf`, `.txt` and `.md`, reports, and any other artifact through one atomic writer,
 plus the `mindattic-export` CLI. The finished product renders every document construct its consumers write
@@ -58,7 +60,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
   the library's DI graph. Evidence: 5230c62.
 - **S1.3.2 6.0.0 on the local feed** — M.EXPT-T70 — built. Evidence: `C:\LocalNuGet\MindAttic.Export.6.0.0.nupkg`.
 
-### E2. Figure layout fidelity — M.EXPT-T49 — MS-42
+### E2. Figures keep their captions — M.EXPT-T49 — MS-42
 #### F2.1 Caption keeps with figure — M.EXPT-T50 — MS-42
 - **M.EXPT-T34** — MS-42. As a writer, the bold "Figure N" label and italic title stay on the same page as their
   image in PDF and DOCX. Acceptance: given SET V32, when exported, then Figures 1, 6, 8, 11–13, 15, 16, 21 and 22
@@ -67,7 +69,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - **M.EXPT-T25** — MS-42. As the author, a book ending on a tenet page with a glossary prints no blank leaf before
   the Glossary; the legacy oracle is updated with my OK.
 
-### E3. 7.0 release — M.EXPT-T52 — MS-42
+### E3. 7.0 proven on a dissertation — M.EXPT-T52 — MS-42
 #### F3.1 Package 7.0.0 — M.EXPT-T53 — MS-42
 - **M.EXPT-T54** — MS-42. As Prose and the dissertations, 7.0.0 (library and CLI) is on `C:\LocalNuGet` and
   `docs/overview.md` notes the two layout changes.
@@ -75,7 +77,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - **M.EXPT-T56** — MS-42. As the owner, the SET dissertation re-exported with 7.0.0 keeps every figure with its
   caption in PDF and DOCX.
 
-### E4. Nested lists — M.EXPT-T71 — MS-160
+### E4. Real nested lists — M.EXPT-T71 — MS-160
 #### F4.1 Real nested lists — M.EXPT-T72 — MS-160
 - **S4.1.1 Nested lists render nested** — M.EXPT-T73 — MS-160. As a writer, a list with sub-items renders indented
   and numbered or bulleted per level in DOCX, PDF, EPUB, TXT and MD. Acceptance: given a three-level list, when
@@ -90,6 +92,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
   OpenXml, QuestPDF and Markdig pinned to Prose's versions (LAW-4); CLI and library are one graph (LAW-5).
 
 ## 6. Interfaces and dependencies
+Platform concerns it uses (`docs/ECOSYSTEM.md`): none; it depends on no other MindAttic repo.
 - Consumers: Prose, KdpPublish, the dissertations (through the CLI) and about eight apps on 3.0.0 for artifacts.
 
 ## 7. Release sequence
@@ -101,3 +104,4 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, charter, overview, code and ticket history; real nested lists (deferred by the 2026-11-27 charter) became MS-160 | MAT-T397 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 3 renamed, 0 buckets, 1 requires added (MS-160 after MS-42), 0 platform re-points | MAT-T465 |
