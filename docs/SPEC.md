@@ -104,4 +104,4 @@ Platform concerns it uses (`docs/ECOSYSTEM.md`): none; it depends on no other Mi
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, charter, overview, code and ticket history; real nested lists (deferred by the 2026-11-27 charter) became MS-160 | MAT-T397 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 3 renamed, 0 buckets, 1 requires added (MS-160 after MS-42), 0 platform re-points | MAT-T465 |
+| 2026-11-30 | MAT-T462 single-source pass: 3 renamed, 0 buckets, 1 requires added (MS-160 after MS-42), 0 platform re-points | MAT-T465 |
