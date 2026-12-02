@@ -177,7 +177,7 @@ public sealed class DocxRenderer : IManuscriptRenderer
 
                         case ParagraphBlock p:
                             wordCount += ReadingInfo.CountWords(p.Spans is null ? p.Text : string.Concat(p.Spans.Select(s => s.Text)));
-                            body.AppendChild(w.Paragraph(p));
+                            body.AppendChild(w.Paragraph(p, KeepsWithFigure(chapter.Blocks, b)));
                             break;
 
                         case StanzaBlock s:
@@ -260,6 +260,23 @@ public sealed class DocxRenderer : IManuscriptRenderer
     };
 
     private static Paragraph PageBreak() => new(new Run(new Break { Type = BreakValues.Page }));
+
+    /// <summary>True for a figure's bold "Figure N" label or italic title paragraph when the
+    /// block(s) between it and the image that follows are themselves caption paragraphs — so
+    /// Word's <c>KeepNext</c> holds the caption against the figure instead of letting a page
+    /// break fall between them.</summary>
+    private static bool KeepsWithFigure(IReadOnlyList<Block> blocks, int index)
+    {
+        if (PdfRenderer.IsBoldFigureLabel(blocks[index]))
+        {
+            var j = index + 1;
+            if (j < blocks.Count && PdfRenderer.IsItalicCaptionTitle(blocks[j])) j++;
+            return j < blocks.Count && blocks[j] is ImageBlock;
+        }
+        if (PdfRenderer.IsItalicCaptionTitle(blocks[index]) && index > 0 && PdfRenderer.IsBoldFigureLabel(blocks[index - 1]))
+            return index + 1 < blocks.Count && blocks[index + 1] is ImageBlock;
+        return false;
+    }
 
     /// <summary>Deterministic _Toc bookmark name. n is zero-based chapter index.</summary>
     private static string TocAnchor(int n) => $"_Toc{10000 + n}";
@@ -652,20 +669,23 @@ public sealed class DocxRenderer : IManuscriptRenderer
             return p;
         }
 
-        public Paragraph BodyParagraph(string text)
+        public Paragraph BodyParagraph(string text, bool keepNext = false)
         {
-            var p = new Paragraph(new ParagraphProperties(
+            var props = new ParagraphProperties(
                 new SpacingBetweenLines { Line = "276", LineRule = LineSpacingRuleValues.Auto, After = "160" },
-                new Justification { Val = JustificationValues.Both }));
+                new Justification { Val = JustificationValues.Both });
+            if (keepNext) props.InsertAt(new KeepNext(), 0);
+            var p = new Paragraph(props);
             foreach (var run in InlineRuns(text)) p.AppendChild(run);
             return p;
         }
 
         /// <summary>A model paragraph: the Prose body paragraph unless it carries its own spans
-        /// or a non-body role.</summary>
-        public Paragraph Paragraph(ParagraphBlock block)
+        /// or a non-body role. <paramref name="keepNext"/> is set on a figure's caption paragraphs
+        /// so Word keeps them with the image that follows (M.EXPT-T34).</summary>
+        public Paragraph Paragraph(ParagraphBlock block, bool keepNext = false)
         {
-            if (block.Spans is null && block.Role == ParagraphRole.Body) return BodyParagraph(block.Text);
+            if (block.Spans is null && block.Role == ParagraphRole.Body) return BodyParagraph(block.Text, keepNext);
 
             ParagraphProperties props = block.Role switch
             {
@@ -680,6 +700,7 @@ public sealed class DocxRenderer : IManuscriptRenderer
                     new SpacingBetweenLines { Line = "276", LineRule = LineSpacingRuleValues.Auto, After = "160" },
                     new Justification { Val = JustificationValues.Both })
             };
+            if (keepNext) props.InsertAt(new KeepNext(), 0);
             var p = new Paragraph(props);
             if (block.Role == ParagraphRole.Preformatted)
             {

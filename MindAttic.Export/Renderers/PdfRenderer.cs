@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using MindAttic.Export.Images;
 using MindAttic.Export.Model;
 using MindAttic.Export.Text;
@@ -123,8 +124,7 @@ public sealed class PdfRenderer : IManuscriptRenderer
                             if (toc) heading = heading.Section(sectionId);
                             heading.PaddingBottom(18).AlignCenter().Text(chapter.Heading).FontSize(16).Bold();
                         }
-                        foreach (var block in chapter.Blocks)
-                            AppendBlock(col, block, font, figures);
+                        AppendBlocks(col, chapter.Blocks, font, figures);
                     });
                     p.Footer().AlignCenter().Text(t =>
                     {
@@ -145,6 +145,46 @@ public sealed class PdfRenderer : IManuscriptRenderer
 
         document.GeneratePdf(path);
     }
+
+    /// <summary>Appends a run of blocks, keeping a figure's caption paragraphs (a bold "Figure N"
+    /// label, optionally followed by an italic title) glued to the image that follows them: the
+    /// three render inside one <c>ShowEntire</c> container so a page break never falls between a
+    /// caption and its figure.</summary>
+    private static void AppendBlocks(ColumnDescriptor col, IReadOnlyList<Block> blocks, string font, Figures figures)
+    {
+        for (var i = 0; i < blocks.Count; i++)
+        {
+            var block = blocks[i];
+            if (IsBoldFigureLabel(block))
+            {
+                var j = i + 1;
+                if (j < blocks.Count && IsItalicCaptionTitle(blocks[j])) j++;
+                if (j < blocks.Count && blocks[j] is ImageBlock)
+                {
+                    var group = blocks.Skip(i).Take(j - i + 1).ToList();
+                    col.Item().ShowEntire().Column(inner =>
+                    {
+                        foreach (var g in group) AppendBlock(inner, g, font, figures);
+                    });
+                    i = j;
+                    continue;
+                }
+            }
+            AppendBlock(col, block, font, figures);
+        }
+    }
+
+    /// <summary>A paragraph that is nothing but a bold "Figure N" label.</summary>
+    internal static bool IsBoldFigureLabel(Block block) =>
+        block is ParagraphBlock { Role: ParagraphRole.Body } p &&
+        p.Runs.All(s => s.Text.Trim().Length == 0 || s.Style == ProseInline.Style.Bold) &&
+        Regex.IsMatch(string.Concat(p.Runs.Select(s => s.Text)).Trim(), @"^Figure\s+\S", RegexOptions.IgnoreCase);
+
+    /// <summary>A paragraph that is nothing but an italic figure title (the caption line under a
+    /// "Figure N" label).</summary>
+    internal static bool IsItalicCaptionTitle(Block block) =>
+        block is ParagraphBlock { Role: ParagraphRole.Body } p && p.Runs.Count > 0 &&
+        p.Runs.All(s => s.Text.Trim().Length == 0 || s.Style == ProseInline.Style.Italic);
 
     private static void AppendBlock(ColumnDescriptor col, Block block, string font, Figures figures)
     {
@@ -225,9 +265,7 @@ public sealed class PdfRenderer : IManuscriptRenderer
 
             case QuoteBlock q:
                 col.Item().PaddingLeft(24).PaddingRight(24).PaddingVertical(4).Column(inner =>
-                {
-                    foreach (var b in q.Blocks) AppendBlock(inner, b, font, figures);
-                });
+                    AppendBlocks(inner, q.Blocks, font, figures));
                 break;
 
             case TableBlock table:
