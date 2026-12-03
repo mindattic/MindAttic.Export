@@ -96,6 +96,6 @@ _Nothing recorded yet._
 | M.EXPT-T73 | 2026-11-30 | feature | open | As a writer, a Markdown list with sub-items renders indented and numbered/bulleted per level in DOCX, PDF, EPUB, TXT and MD; the book path stays byte-identical (legacy oracle unchanged) for books without nested lists | — |
 | M.EXPT-T74 | 2026-11-30 | feature | open | Pack 8.0.0, docs current, owner sign-off | — |
 | M.EXPT-T75 | 2026-11-30 | feature | open | As Prose and the dissertations, MindAttic.Export 8.0.0 is on C:\LocalNuGet, docs/overview.md describes nested lists, and the owner signs off on a re-exported document | — |
-| M.EXPT-T76 | 2026-12-03 | chore | open | Commit the regenerated docs/USER_STORIES.md before the workspace reset (MAT-T541) | — |
+| M.EXPT-T76 | 2026-12-03 | chore | closed | Commit the regenerated docs/USER_STORIES.md before the workspace reset (MAT-T541) | 5c67580 |
 | M.EXPT-T77 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
-| M.EXPT-T78 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| M.EXPT-T78 | 2026-12-03 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
