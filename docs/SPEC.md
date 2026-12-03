@@ -19,7 +19,7 @@ plus the `mindattic-export` CLI. The finished product renders every document con
 
 ## 2. Scope boundary
 ### 2.1 In the product
-- The library (`net9.0`, `net10.0`), the CLI deployed to `R:\MindAttic\Apps\MindAttic.Export`, and the package on
+- The library (`net9.0`, `net10.0`), the CLI deployed to `<Release folder>\MindAttic.Export`, and the package on
   `C:\LocalNuGet`.
 
 ### 2.2 Never in the product
