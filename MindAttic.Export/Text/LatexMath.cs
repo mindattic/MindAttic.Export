@@ -35,7 +35,13 @@ public static class LatexMath
         ["ln"] = "ln", ["log"] = "log", ["exp"] = "exp", ["max"] = "max", ["min"] = "min",
         ["sin"] = "sin", ["cos"] = "cos", ["tan"] = "tan", ["lim"] = "lim", ["det"] = "det",
         ["left"] = "", ["right"] = "", ["big"] = "", ["Big"] = "", ["displaystyle"] = "",
-        ["mid"] = "∣", ["vert"] = "|", ["lvert"] = "|", ["rvert"] = "|", ["langle"] = "⟨", ["rangle"] = "⟩"
+        ["mid"] = "∣", ["vert"] = "|", ["lvert"] = "|", ["rvert"] = "|", ["langle"] = "⟨", ["rangle"] = "⟩",
+        // Orders, arrows and relations a manuscript's definitions use; unknown ones printed as bare words.
+        ["succ"] = "≻", ["prec"] = "≺", ["succeq"] = "⪰", ["preceq"] = "⪯", ["ll"] = "≪", ["gg"] = "≫",
+        ["rightharpoonup"] = "⇀", ["leftharpoonup"] = "↼", ["hookrightarrow"] = "↪", ["uparrow"] = "↑", ["downarrow"] = "↓",
+        ["implies"] = "⇒", ["iff"] = "⇔", ["setminus"] = "∖", ["perp"] = "⊥", ["parallel"] = "∥", ["ast"] = "∗",
+        ["star"] = "⋆", ["bullet"] = "•", ["triangleq"] = "≜", ["coloneqq"] = "≔", ["vdash"] = "⊢", ["models"] = "⊨",
+        ["top"] = "⊤", ["bot"] = "⊥", ["lceil"] = "⌈", ["rceil"] = "⌉", ["lfloor"] = "⌊", ["rfloor"] = "⌋"
     };
 
     /// <summary>Words written upright rather than as italic variables.</summary>
